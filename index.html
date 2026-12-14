@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benny Skills · 一稿多用</title>
+<meta name="description" content="本地制作 3:4 图文卡片、公众号 HTML 和 SRT 字幕，按行核对改写后的数字。不用登录，无需 API 密钥。">
+<meta property="og:image" content="https://isbenny.github.io/benny-skills/examples/pixel.png">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><a href="./" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#342964" d="M0 2H30V32H0Z"/><path fill="#FFD16D" d="M7 7H21V10H24V15H21V18H24V24H21V27H7ZM12 11V15H19V11ZM12 19V23H19V19Z" fill-rule="evenodd"/></svg>Benny Skills</a><div><a href="https://isbenny.github.io/awesome-workbuddy/">WorkBuddy</a><a href="https://github.com/isbenny/benny-skills">GitHub ↗</a></div></header>
+<main>
+<section class="intro"><div><h1>一稿多用<span>。</span></h1><p>把同一份笔记做成图文卡片、公众号文章和口播字幕。</p></div><small><i></i> 本页处理 · 不上传稿件</small></section>
+<div class="desk">
+<section class="edit">
+<div class="bar"><h2>原稿</h2><button id="sample">恢复示例</button><button id="clear">清空</button></div>
+<textarea id="source" aria-label="原稿" spellcheck="false" autocomplete="off" placeholder="粘贴正文，用 # 写标题，## 开启下一张。"># 库存只差 38 件，为什么要补 45 件？
+总数看着够用，货架上却还在缺货。用一组虚构数据，看看差额藏在哪里。
+
+## 先看总数
+目标 123 件，现有 85 件。直接相减得到 38 件。这个算法默认每件货都能互相替代。
+
+## 再看每种货
+南仓多了 4 件电源，北仓多了 3 件散热器。它们都填不上硬盘的缺口。把这 7 件从可替代数量里扣掉，实际缺口变成 45 件。
+
+## 最后核实在途
+逐仓、逐个 SKU 计算缺口，只加总正数。查清调拨和在途数量，再决定下单量。</textarea>
+<div class="bar helper"><small># 标题　 ## 新卡片　 **加粗**</small><small id="size"></small></div>
+<div id="appearance">
+<div class="bar"><h2>视觉风格</h2></div>
+<div class="themes"><button data-theme="pixel" aria-pressed="true"><b></b>像素暮色</button><button data-theme="ink" aria-pressed="false"><b></b>青墨山水</button><button data-theme="sun" aria-pressed="false"><b></b>落日海报</button></div>
+<label id="signature">栏目名<input id="byline" maxlength="16" value="BENNY  /  经营笔记" placeholder="留空显示 FIELD NOTES"></label>
+</div>
+<label id="pace" hidden>预计每秒朗读<select id="speed"><option value="3">3 字 · 舒缓</option><option value="4" selected>4 字 · 常规</option><option value="5">5 字 · 紧凑</option></select></label>
+</section>
+<section class="result"><nav aria-label="输出格式"><button data-mode="cards" aria-pressed="true">图文卡片</button><button data-mode="post">公众号</button><button data-mode="srt">字幕</button><button data-mode="audit">数字核对</button></nav>
+<div class="stage" id="stage">
+<div id="slide"><button id="prev" aria-label="上一张">‹</button><img id="picture" alt="图文卡片预览"><button id="next" aria-label="下一张">›</button></div>
+<article id="post" hidden></article><pre id="srt" hidden></pre>
+<div id="audit" hidden><label>改写稿<textarea id="draft" placeholder="把改写后的稿子粘贴到这里，与原稿比较。" spellcheck="false"></textarea></label><div id="diff" role="status"></div><small>匹配常用数字和单位。请另查归属、否定词、中文数字与计算过程。</small></div>
+</div>
+<div class="actions"><span id="info"></span><button id="extra">导出全部 SVG</button><button class="primary" id="save">下载 PNG</button></div>
+<small role="status" id="status"></small>
+</section></div>
+<footer><div><strong>让 Agent 使用这些工具</strong><p>需要 Node.js。安装时可单独选择技能。</p></div><button id="install"><code>npx skills add isbenny/benny-skills</code><span>复制</span></button></footer>
+</main>
+<script src="skills/benny-cards/scripts/cards.js"></script><script src="skills/benny-wechat/scripts/wechat.js"></script><script src="skills/benny-captions/scripts/captions.js"></script><script src="skills/benny-numbers/scripts/numbers.js"></script><script src="zip.js"></script><script src="app.js"></script>
+</body></html>
